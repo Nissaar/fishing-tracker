@@ -8,6 +8,10 @@ require('dotenv').config();
 const { validateEnv } = require('./config/env');
 validateEnv();
 
+// Optional Sentry error reporting: off unless SENTRY_DSN is set (config/observability.js).
+const observability = require('./config/observability');
+observability.init();
+
 const logger = require('./config/logger');
 const passport = require('./config/passport');
 const authRoutes = require('./routes/authRoutes');
@@ -85,6 +89,9 @@ app.get(['/health', '/api/health'], async (req, res) => {
   }
 });
 
+// Report the errors the routes pass on, then fall through to the handler below.
+observability.attachErrorHandler(app);
+
 app.use((err, req, res, next) => {
   logger.error(`${err.message}`, { 
     stack: err.stack, 
@@ -115,11 +122,11 @@ server.on('error', (err) => {
 // Handle uncaught exceptions
 process.on('uncaughtException', (err) => {
   logger.error(`Uncaught Exception: ${err.message}`, { stack: err.stack });
-  process.exit(1);
+  observability.reportFatal(err).finally(() => process.exit(1));
 });
 
 // Handle unhandled promise rejections
 process.on('unhandledRejection', (reason, promise) => {
   logger.error(`Unhandled Rejection: ${reason}`);
-  process.exit(1);
+  observability.reportFatal(reason instanceof Error ? reason : new Error(String(reason))).finally(() => process.exit(1));
 });

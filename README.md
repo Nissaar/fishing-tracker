@@ -25,9 +25,13 @@ Postgres creates its first schema from `init.sql` on an empty volume; the backen
 
 Without Docker: `cd backend && npm install && npm run dev`, and `cd frontend && npm install && npm start`.
 
+### Error reporting (optional)
+
+Put `SENTRY_DSN` (Sentry cloud, free plan) in `backend/.env` and the API reports its unhandled errors, tagged with the environment and the image's git commit; empty = nothing loaded or sent. Users, cookies, headers, request bodies, query strings and local variables are never collected, and there is no tracing. Check the connection with `docker compose exec backend npm run sentry-test`. The browser app does not report errors. Code: [backend/src/config/observability.js](backend/src/config/observability.js).
+
 ## Tests
 
-End-to-end tests with Playwright (pages, auth, dashboard, admin, API; Chrome, Firefox and mobile Chrome): see [e2e/README.md](e2e/README.md) and [e2e/TEST_DOCUMENTATION.md](e2e/TEST_DOCUMENTATION.md). CI runs them (`e2e.yml`), CodeQL (`codeql.yml`) and a production smoke check (`post-merge-prod-check.yml`); every push is mirrored to GitLab.
+Backend unit tests (`cd backend && npm test`, offline; CI runs them first). End-to-end tests with Playwright (pages, auth, dashboard, admin, API; Chrome, Firefox and mobile Chrome): see [e2e/README.md](e2e/README.md) and [e2e/TEST_DOCUMENTATION.md](e2e/TEST_DOCUMENTATION.md). CI runs them (`e2e.yml`), CodeQL (`codeql.yml`) and a production smoke check (`post-merge-prod-check.yml`); every push is mirrored to GitLab.
 
 ## Layout
 
