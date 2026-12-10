@@ -134,6 +134,16 @@
         "renovate.json"
       ],
       "enabled": false
+    },
+    {
+      "description": "serialize-javascript is only an npm override in frontend/package.json (pinned there for the Dependabot alerts, PR #73). Renovate's lock update runs npm install serialize-javascript@x, which npm 10 refuses with EOVERRIDE and leaves the renovate/artifacts status red. The override range (^7.1.3) already takes new patch releases when the lock is regenerated.",
+      "matchManagers": [
+        "npm"
+      ],
+      "matchPackageNames": [
+        "serialize-javascript"
+      ],
+      "enabled": false
     }
   ]
 }
