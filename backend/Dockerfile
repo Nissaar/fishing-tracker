@@ -1,7 +1,7 @@
 FROM node:26-alpine
 
-# Install Python, pip, and curl for healthchecks
-RUN apk add --no-cache python3 py3-pip curl
+# Install Python, pip, and curl for healthchecks (and pull Alpine security patches)
+RUN apk upgrade --no-cache && apk add --no-cache python3 py3-pip curl
 
 WORKDIR /app
 
@@ -11,8 +11,10 @@ ENV NODE_OPTIONS=--no-network-family-autoselection
 # Copy package files
 COPY package*.json ./
 
-# Install exactly what the lockfile pins, without dev tooling
-RUN npm ci --omit=dev
+# Install exactly what the lockfile pins, without dev tooling, then strip npm/yarn
+# from the runtime image (their bundled tar/promzard are unused at runtime).
+RUN npm ci --omit=dev \
+    && rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack /opt/yarn*
 
 # Copy Python requirements and install
 COPY requirements.txt ./
