@@ -1,0 +1,20 @@
+# Nulapess (Fishing Tracker Pro)
+
+> Free fishing log, tide forecast, marine weather, solunar activity tracker, and angler community for Mauritius.
+
+Nulapess (Fishing Tracker Pro) helps anglers in Mauritius plan fishing trips with daily Port Louis tide levels, weather, wind, moon phases, sunrise/sunset times, and solunar fish activity ratings. Registered anglers can log trips and catches, track Mauritian fish species, join community fishing events, and climb the seasonal leaderboard.
+
+## Key Features
+
+- Daily Mauritius fishing conditions: tide trends, marine weather, wind, visibility, water temperature, moon phases, and solunar feeding windows.
+- Personal fishing log: record trips, catches, species, weights, locations, bait, and gear.
+- Community leaderboard and Mauritius fishing events calendar.
+- Free to use on the web across desktop and mobile.
+
+## Public Pages
+
+- [Home — Live Mauritius Fishing Conditions](https://www.nulapess.app/): Today's Port Louis fishing rating, tides, weather, solunar times, community events, and leaderboard.
+- [About Nulapess](https://www.nulapess.app/about): What Nulapess does for Mauritian anglers.
+- [Data Sources](https://www.nulapess.app/data-sources): Weather, marine, astronomical, and tide data sources powering the forecasts.
+- [Contact](https://www.nulapess.app/contact): Get in touch or submit feedback.
+- [Privacy Policy](https://www.nulapess.app/privacy): How account and catch log data is handled.

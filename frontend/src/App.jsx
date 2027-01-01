@@ -16,6 +16,7 @@ import AuthCallback from './components/Auth/AuthCallback';
 import Dashboard from './components/Dashboard/Dashboard';
 import Admin from './components/Dashboard/Admin';
 import Profile from './components/Profile/Profile';
+import RouteMeta from './components/Common/RouteMeta';
 
 const FullPageSpinner = () => (
   <div className="min-h-screen flex items-center justify-center">
@@ -49,6 +50,7 @@ function App() {
   return (
     <AuthProvider>
       <Router>
+        <RouteMeta />
         <ToastContainer position="top-right" autoClose={3000} />
         <Routes>
           <Route path="/" element={<LandingPage />} />
